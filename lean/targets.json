@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-212657-BB2D-WirdaneBivariateCatalanTriangle",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e91a10af261a52ba9f09ff753c0f85e57fa90fec52ba92b5e38a0882a92ebe9c",
+      "source": {
+        "revision": "fc2a99bd0419bc05702994bf6695bfad4962e289",
+        "path": "README.md",
+        "sha256": "f64ed0b0f44cd37052ccfd0d9b458abd1ca3595323a8a8ab8144b8d424bc53ff",
+        "authors": [
+          "Wirdane Youssouf"
+        ],
+        "locator": "Section 5, Conjecture 5.4, p. 7, and Section 9, item (1), p. 9.",
+        "prior_credit": "Wirdane Youssouf posed Conjecture 5.4 and proved the maximum-insertion bijection in Theorem 3.3. Version 1 points to [15] for the bivariate proof and lists that follow-up as in preparation. The two pair counts for maximum insertion give the bivariate recurrence."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that for every integer $n\\ge 1$ and $0\\le k\\le n$, the following identity holds in $\\mathbb{N}[q,p]$.\n\n$$\nC_{n,k}(q,p)=\\sum_{\\pi\\in S'_{n,k}(312)}q^{\\operatorname{inv}(\\pi)}p^{\\operatorname{coinv}(\\pi)}.\n$$",
+          "title": "Wirdane’s bivariate Catalan triangle identity",
+          "value": "Formalize the polynomial identity with both pair statistics and the diagonal boundary on the original full range of indices."
+        },
+        "zh": {
+          "statement": "证明对任意整数 $n\\ge 1$ 和 $0\\le k\\le n$，下列恒等式在 $\\mathbb{N}[q,p]$ 中成立。\n\n$$\nC_{n,k}(q,p)=\\sum_{\\pi\\in S'_{n,k}(312)}q^{\\operatorname{inv}(\\pi)}p^{\\operatorname{coinv}(\\pi)}.\n$$",
+          "title": "Wirdane 的二变量 Catalan 三角形恒等式",
+          "value": "在原文的完整指标范围内，形式化同时记录逆序对与非逆序对并包含对角边界的多项式恒等式。"
+        }
+      }
+    }
+  }
 }
