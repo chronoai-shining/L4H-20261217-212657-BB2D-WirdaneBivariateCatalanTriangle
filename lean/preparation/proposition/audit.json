@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both endpoints of each positive row are in scope. Row zero and columns above n are auxiliary values outside the quantified identity.",
+      "clause": "full-bivariate-identity",
+      "conclusion": "The equality compares the triangle entry with the sum of q to the inversion count times p to the non-inversion count. Repeated monomials contribute their full multiplicities.",
+      "definitions": "The left side is the recursively defined bivariate triangle entry. The right side is a finite sum over the full filtered cumulative family, with one monomial for each permutation.",
+      "dependencies": "The proposition uses the frozen triangle, filtered permutation family, statistics and polynomial generators, with Mathlib's finite sum notation.",
+      "hypotheses": "Every positive integer row and column from zero through the row number is included. The two polynomial variables remain formal and independent.",
+      "nonvacuity": "For row two at column two the two permutations give p plus q. For row three at column three the coefficient pattern is one, two, one, one in increasing powers of q, as in Example 5.5.",
+      "quantifiers": "The Lean proposition universally binds n and k in the natural numbers, then assumes one is at most n and k is at most n.",
+      "scope_and_credit": "Conjecture 5.4 supplies the complete identity and reports checks through row five. Section 9 item (1) asks for the full proof and v1 cites Wirdane's Article V.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The polynomial zero is used outside the triangle and one is used at the origin. Every exponent that is evaluated is natural.",
+      "clause": "polynomial-semiring",
+      "conclusion": "Equality of these formal polynomials is coefficientwise equality for each pair of natural exponents.",
+      "definitions": "The Lean abbreviation is MvPolynomial on Fin 2 with natural coefficients. X at index zero is q and X at index one is p.",
+      "dependencies": "Mathlib supplies the natural coefficient semiring and the multivariate polynomial variables.",
+      "hypotheses": "The equality uses the free polynomial semiring, so the variables have no numerical or specialization hypotheses.",
+      "nonvacuity": "In the size-two diagonal the two degree-one monomials are distinct and both have coefficient one.",
+      "quantifiers": "All identities are in the same polynomial semiring on two formal variables with natural coefficients, for every allowed pair of indices.",
+      "scope_and_credit": "Definition 5.1 and Remark 5.2 treat the two-variable triangle as a family of polynomials. Remark 5.2 separately identifies Randrianarivony's single-index sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the diagonal the exact position class for position n plus one is empty, so the cumulative domains at n and n minus one agree. At k equal to zero only the decreasing permutation qualifies.",
+      "clause": "cumulative-312-family",
+      "conclusion": "Membership is precisely avoidance of 312 together with the maximum occurring at position k plus one or earlier in one-based indexing.",
+      "definitions": "A permutation takes its maximum value at the unique index whose value plus one equals n. Requiring this index to be at most k in zero-based indexing gives the union of the position classes through k in Definition 3.1.",
+      "dependencies": "The filter uses the complete finite enumeration of Equiv.Perm on Fin n and a decidable predicate for avoidance.",
+      "hypotheses": "For positive n there is a unique maximum. The permutation type ensures that all values occur once and that all positions and values have the same n-element range.",
+      "nonvacuity": "At row two and column zero, the decreasing permutation alone qualifies. At column one both permutations qualify.",
+      "quantifiers": "The filter tests every permutation of Fin n and forbids every triple of indices in strictly increasing order with values in the relative order 312.",
+      "scope_and_credit": "The 312 row of Definition 3.1 gives the exact position class and the same definition forms the cumulative union. The other pattern families are separate interpretations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The only size-one permutation has both counts zero. For the decreasing permutation every pair is an inversion, so the exponent on p is zero.",
+      "clause": "inversion-and-coinversion",
+      "conclusion": "The finite sum weights a permutation by q to its inversion count and p to its non-inversion count, with total degree n choose two.",
+      "definitions": "The inversion filter further requires the value at the second index to be smaller. The complementary count is n choose two minus the inversion count.",
+      "dependencies": "Mathlib supplies the finite product, filtering, cardinality and natural binomial coefficient used by the definitions.",
+      "hypotheses": "Because positions are strictly ordered and permutation values are distinct, each of the n choose two pairs is either an inversion or a non-inversion. The natural-number subtraction is exact.",
+      "nonvacuity": "At size two the increasing permutation has one non-inversion and the decreasing permutation has one inversion, verifying the roles of both variables.",
+      "quantifiers": "Inversions are counted over all ordered index pairs with first index strictly less than the second for each permutation of Fin n.",
+      "scope_and_credit": "The opening of Section 3 defines the pair statistics used in Conjecture 5.4. Its displayed expression lists the inversion set, whose cardinality is the statistic as stated in the introduction and required by the exponents and Example 5.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first column uses its own initial value. The diagonal has a separate branch, and the size-one row has no interior columns.",
+      "clause": "triangle-initial-values-and-interior",
+      "conclusion": "The origin is one, the first entry of a positive row is q to n choose two, and an interior entry adds the preceding column to the previous row at column k times q to n minus k minus one and p to k.",
+      "definitions": "The triangle recurses by row. The positive-row helper recurses by column and uses the previous row at the same column in its second summand.",
+      "dependencies": "The recurrence depends on the recursive triangle, multiplication of polynomial powers and ordinary arithmetic on natural indices.",
+      "hypotheses": "In the interior k is at least one and strictly below n. Therefore the exponent n minus k minus one is nonnegative and the previous-row entry is within that row.",
+      "nonvacuity": "At row two and column one the preceding entry is q and the previous-row diagonal is one. The factor is p, giving p plus q.",
+      "quantifiers": "The origin is fixed. The first column is specified for every positive row, and the recurrence is used for the positive interior columns strictly below n.",
+      "scope_and_credit": "Definition 5.1, equation (18), supplies both initial values and the multiplier. The import extends the source insertion bijection by counting n minus k minus one new inversions and k new non-inversions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one the diagonal copies the first-column value one. The row-zero origin is governed by its own initial value.",
+      "clause": "diagonal-and-off-row",
+      "conclusion": "At k equal to n the triangle entry equals its predecessor, and the cumulative family is unchanged because every possible maximum position is already included at k equal to n minus one.",
+      "definitions": "The positive-row helper copies the preceding same-row entry at the diagonal and returns zero above it. Row zero is one at zero and zero elsewhere.",
+      "dependencies": "The branch uses the inherited zero-extension convention and the maximum-position bound on Fin n.",
+      "hypotheses": "The previous-row entry in the printed recurrence at k equal to n is off-row and is zero by convention. The explicit diagonal branch makes the equality polynomial without evaluating the printed exponent minus one.",
+      "nonvacuity": "The two entries at columns one and two of row two both equal p plus q, as stated for the diagonal in Remark 5.2 and Example 5.5.",
+      "quantifiers": "For each positive n the diagonal is the entry at k equal to n. All k greater than n are off-row, including positive columns in row zero.",
+      "scope_and_credit": "Remark 2.3 explicitly addresses the one-variable formula. Applying its convention to Definition 5.1 is supported by the diagonal computations in Remark 5.2 and Example 5.5 and by the unchanged cumulative domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4cd7ac796b34e83c0e110ae652d3769bd24760ea1f7370510f13635df7e99f66",
+  "repository": "lean4human/L4H-20261217-212657-BB2D-WirdaneBivariateCatalanTriangle",
+  "reviewer_operation": "site-review-2juY72AxD41hH-QIaHGuvjCqf8YPMZ_3R4bGtUilshQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The local text and HTML of Wirdane Youssouf's sole-authored arXiv:2605.14682v1, dated 14 May 2026, agree on Conjecture 5.4 and its original positive-row domain with both endpoints included. Definition 3.1 and the opening of Section 3 determine the cumulative 312 family and both statistics. Definition 5.1 supplies the bivariate triangle, and the zero-extension and diagonal convention of Definition 2.2 and Remark 2.3 resolve the printed recurrence at k equal to n. Remark 5.2 and Example 5.5 corroborate this bivariate reading at the diagonal. Section 9 item (1) calls for a complete proof of the same identity. The other items in Section 9 are separate problems.\n\nThe stored English and Simplified Chinese title, statement, assumptions and source match the publication request. The English text also matches the frozen README and administrative preview. Stored reference roles, localized citations and the sole original proposer agree with the seven reference anchors in the v1 HTML. All 47 existing KaTeX renderings match the formula occurrences in the two translations, with agreement on the domain, polynomial semiring, avoidance inequalities, maximum-position bound, pair statistics, initial entries, interior multiplier and diagonal. Both supplied Lean file inputs match the frozen target byte for byte, and its SHA-256 matches the review context.\n\nThe written argument developed during import extends Wirdane's Theorem 3.3. For a positive interior column k, split the cumulative family into the preceding cumulative family and the block with maximum at position k plus one. The suffix after that maximum must decrease, since an ascent there would form a 312 pattern with it. Deleting the maximum leaves an avoider whose own maximum is at or before position k plus one, because the suffix starting at that position is decreasing when it exists. Conversely, this position bound in the shorter avoider guarantees that the suffix starting there decreases, so inserting the new maximum creates no forbidden triple. At k equal to n minus one the suffix is empty and the argument still applies. Each insertion adds one inversion per later entry and one non-inversion per earlier entry, giving the multiplier of Definition 5.1. At column zero the unique decreasing permutation gives the first-column value. The two diagonal families coincide. These facts prove the equality in all positive rows by induction on rows and columns.\n\nConjecture 5.4 reports verification through row five and cites Article V, bibliography entry [15], for the bivariate proof. The paper lists that article as in preparation, while Theorem 3.3 in v1 gives the one-variable insertion argument. The review checked the import's written bivariate derivation and inspected the frozen Lean statement at source level. The independent finite enumeration through row eight serves as a check of the recurrence and examples. https://arxiv.org/html/2605.14682v1#bib.bib15",
+  "source_digest": "f64ed0b0f44cd37052ccfd0d9b458abd1ca3595323a8a8ab8144b8d424bc53ff",
+  "target_id": "proposition"
+}

@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e91a10af261a52ba9f09ff753c0f85e57fa90fec52ba92b5e38a0882a92ebe9c",
-      "source": {
-        "revision": "fc2a99bd0419bc05702994bf6695bfad4962e289",
-        "path": "README.md",
-        "sha256": "f64ed0b0f44cd37052ccfd0d9b458abd1ca3595323a8a8ab8144b8d424bc53ff",
-        "authors": [
-          "Wirdane Youssouf"
-        ],
-        "locator": "Section 5, Conjecture 5.4, p. 7, and Section 9, item (1), p. 9.",
-        "prior_credit": "Wirdane Youssouf posed Conjecture 5.4 and proved the maximum-insertion bijection in Theorem 3.3. Version 1 points to [15] for the bivariate proof and lists that follow-up as in preparation. The two pair counts for maximum insertion give the bivariate recurrence."
-      },
       "reading": {
         "en": {
           "statement": "Prove that for every integer $n\\ge 1$ and $0\\le k\\le n$, the following identity holds in $\\mathbb{N}[q,p]$.\n\n$$\nC_{n,k}(q,p)=\\sum_{\\pi\\in S'_{n,k}(312)}q^{\\operatorname{inv}(\\pi)}p^{\\operatorname{coinv}(\\pi)}.\n$$",
@@ -35,7 +23,43 @@
           "title": "Wirdane 的二变量 Catalan 三角形恒等式",
           "value": "在原文的完整指标范围内，形式化同时记录逆序对与非逆序对并包含对角边界的多项式恒等式。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At k equal to zero, the maximum comes first and avoidance forces the entire permutation to decrease. Row zero has a single nonzero entry equal to one and supplies the auxiliary triangle's starting value. At the diagonal the previous-row entry is off the row, so the diagonal copies the preceding column without using a negative exponent. The cumulative families likewise agree at these columns. For n equal to one, both allowed columns give the single empty-pair monomial of weight one.",
+        "correspondence": {
+          "conclusion": "The bivariate triangle entry equals the sum over the cumulative family, with the first variable raised to the inversion count and the second to the non-inversion count.",
+          "correspondence": "Natural numbers encode the nonnegative indices. The two variables of MvPolynomial on Fin 2 represent q and p. Adding one to Lean's zero-based positions and values recovers the paper's indexing. Filtering the finite set of all permutations and summing one monomial per member gives the source's polynomial.",
+          "definitions": "Definition 5.1 supplies the two initial values and the recurrence. Remark 2.3 supplies the diagonal convention for the one-variable triangle, carried over by extending the bivariate triangle by zero beyond each row. Definition 3.1 and the preceding paragraph supply the cumulative permutation family and the two pair statistics.",
+          "hypotheses": "The quantified row n is a positive integer and k is an integer between zero and n inclusive. The variables are independent indeterminates over the natural numbers. The permutation restrictions are built into the finite summation domain.",
+          "reviewer": "site-review-2juY72AxD41hH-QIaHGuvjCqf8YPMZ_3R4bGtUilshQ",
+          "scope": "The review covers BB2D revision 1 for issue #82 and import #64. It concerns the additive two-index triangle of Definition 5.1 and the bivariate interpretation in Conjecture 5.4. The credited source is the sole-authored v1 announcement. The written bivariate derivation belongs to the import and builds on the source's one-variable proof.",
+          "source_statement": "Wirdane Youssouf, Combinatorial Study of the q-Catalan Triangle and Its Generalizations, arXiv:2605.14682v1, 14 May 2026. Conjecture 5.4 in Section 5, page 7, gives the identity. Section 9, item (1), page 9, requests its complete bivariate proof. https://arxiv.org/html/2605.14682v1#S5.Thmtheorem4"
+        },
+        "dependencies": "The frozen file uses Mathlib's multivariate polynomials, finite permutation and finite sum machinery, and natural binomial coefficients. The source interpretation uses Definitions 3.1 and 5.1 and the convention of Remark 2.3. The import's written proof uses the maximum-insertion argument from Theorem 3.3 and counts both new pair types.",
+        "domains": "Every n at least one and every k from zero through n, with no upper bound on n. The finite sum ranges over bijections of an n-element ordered set that avoid pattern 312 and have maximum position at most k plus one in one-based indexing. Coefficients and exponents are natural numbers. The auxiliary triangle is defined on every pair of natural numbers, including row zero and columns beyond the row.",
+        "evidence": {
+          "audit_sha256": "dbf92e5fc59072d02e00382ba54489617d6f604470066b2c4d3be1ed10fbc4b4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4cd7ac796b34e83c0e110ae652d3769bd24760ea1f7370510f13635df7e99f66"
+        },
+        "nonvacuity": "Each allowed cumulative family contains the decreasing permutation. The size-two diagonal contains the increasing and decreasing permutations with weights p and q. Independent exhaustive enumeration and coefficient recurrence agree for all 44 allowed index pairs through row eight, including both examples from the paper.",
+        "preparer": "site-publication-fc2a99bd0419bc05702994bf6695bfad4962e289",
+        "reviewer": "site-review-2juY72AxD41hH-QIaHGuvjCqf8YPMZ_3R4bGtUilshQ",
+        "source_sha256": "f64ed0b0f44cd37052ccfd0d9b458abd1ca3595323a8a8ab8144b8d424bc53ff",
+        "target_digest": "e91a10af261a52ba9f09ff753c0f85e57fa90fec52ba92b5e38a0882a92ebe9c"
+      },
+      "source": {
+        "authors": [
+          "Wirdane Youssouf"
+        ],
+        "locator": "Section 5, Conjecture 5.4, p. 7, and Section 9, item (1), p. 9.",
+        "path": "README.md",
+        "prior_credit": "Wirdane Youssouf posed Conjecture 5.4 and proved the maximum-insertion bijection in Theorem 3.3. Version 1 points to [15] for the bivariate proof and lists that follow-up as in preparation. The two pair counts for maximum insertion give the bivariate recurrence.",
+        "revision": "fc2a99bd0419bc05702994bf6695bfad4962e289",
+        "sha256": "f64ed0b0f44cd37052ccfd0d9b458abd1ca3595323a8a8ab8144b8d424bc53ff"
+      },
+      "state": "ready",
+      "target_digest": "e91a10af261a52ba9f09ff753c0f85e57fa90fec52ba92b5e38a0882a92ebe9c"
     }
   }
 }
